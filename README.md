@@ -14,7 +14,11 @@ Allégé : YOLO-seg.
 - Membre B (Post-traitement et évaluation) : NOM
 
 ## Installation
-(à compléter)
+Installation des bibliothèques nécessaires : 
+pip install -r requirements.txt
+
+Installation des données du dataset : 
+python scripts/download.py
 
 ## Données
 Jeu de données : Brain MRI Segmentation (Kaggle, LGG). Non inclus dans le dépôt.
