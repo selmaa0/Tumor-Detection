@@ -20,6 +20,9 @@ pip install -r requirements.txt
 Installation des données du dataset : 
 python scripts/download.py
 
+Normalisation z-score ; 
+python scripts/normalize_zscore.py
+
 ## Données
 Jeu de données : Brain MRI Segmentation (Kaggle, LGG). Non inclus dans le dépôt.
 Script de téléchargement : scripts/download.py 
