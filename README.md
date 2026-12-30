@@ -10,8 +10,8 @@ Quel post-traitement améliore la segmentation des tumeurs sur IRM
 Allégé : YOLO-seg. 
 
 ## Répartition des rôles
-- Membre A (Modèles et données) : RAKOTOMANGA Antsa
-- Membre B (Entrainement, post-traitement et évaluation) : MAHIDAT Salma
+- Membre A (Modèles et données) : Antsa RAKOTOMANGA
+- Membre B (Entrainement, post-traitement et évaluation) : Salma MAHIDAT
 
 ## Installation
 ### 1 - Clôner le projet 
@@ -98,4 +98,4 @@ python scripts/tumor_size_stats.py
 | `scripts/tumor_size_stats.py` | `results/reports/seuils_taille.json` | Seuils de classification des tailles (petites, moyennes, grandes) |
 | `scripts/tumor_size_stats.py` | `results/reports/figures/taille_tumeurs_hist.png` | Histogramme de la distribution des tailles de tumeurs |
 | `scripts/tumor_size_stats.py` | `results/reports/figures/taille_classes_par_groupe.png` | Répartition des classes de taille par groupe (`train` / `val` / `test`) |
-```[cite: 3, 4]
+```
