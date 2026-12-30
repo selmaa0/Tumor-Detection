@@ -1,0 +1,7 @@
+{
+  "seuil_petite_moyenne_px": 633.0000000000001,
+  "seuil_moyenne_grande_px": 1995.3333333333337,
+  "calcule_sur": "train",
+  "unite": "pixels (256x256)",
+  "connectivite": 8
+}
