@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Normalisation z-score par patient et par canal.
-"""
+"""Normalisation z-score par patient et par canal."""
 import argparse
 import re
 from pathlib import Path
@@ -19,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 OUT_IMG = ROOT / "data" / "processed" / "images"
 OUT_MSK = ROOT / "data" / "processed" / "masks"
-STATS = ROOT / "docs" / "reports" / "normalisation_stats.csv"
+STATS = ROOT / "results" / "reports" / "normalisation_stats.csv"
 
 
 def index_coupe(f):

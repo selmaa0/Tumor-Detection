@@ -10,7 +10,7 @@ IMGS = ROOT / "data" / "processed" / "images"
 MSKS = ROOT / "data" / "processed" / "masks"
 SPLITS = ROOT / "results" / "splits" / "splits.csv"
 OUT = ROOT / "data" / "yolo"
-REPORT = ROOT / "docs" / "reports" / "export_yolo_coupes.csv"
+REPORT = ROOT / "results" / "reports" / "export_yolo_coupes.csv"
 
 Z_MIN, Z_MAX = -3.0, 5.0   # bornes du z-score avant conversion en 8 bits
 MIN_AREA = 20              # aire minimale d'un polygone (pixels)
