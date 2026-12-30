@@ -72,17 +72,23 @@ def main():
         for i in range(n):
             nom = f"{patient}_{i:03d}"
             polys = polygones(msk[i])
-            if not polys:
-                raison = "sans_tumeur" if msk[i].sum() == 0 else "masque_trop_petit"
-                lignes.append({"patient": patient, "split": split, "coupe": i,
-                               "statut": raison, "n_polygones": 0, "dice_aller_retour": np.nan})
-                continue
             txt = [ligne_yolo(p, w, h) for p in polys]
-            cv2.imwrite(str(OUT / "images" / split / f"{nom}.png"), vers_uint8(z[i]))
-            (OUT / "labels" / split / f"{nom}.txt").write_text("\n".join(txt) + "\n")
-            d = dice(masque_depuis_lignes(txt, w, h).astype(bool), msk[i].astype(bool))
+
+            if polys:
+                statut = "exporte"
+                d = dice(masque_depuis_lignes(txt, w, h).astype(bool), msk[i] > 0)
+            else:
+                statut = "sans_tumeur" if msk[i].sum() == 0 else "masque_trop_petit"
+                d = np.nan
+
+            # val et test : toutes les coupes ; train : comme avant
+            if split != "train" or polys:
+                cv2.imwrite(str(OUT / "images" / split / f"{nom}.png"), vers_uint8(z[i]))
+                (OUT / "labels" / split / f"{nom}.txt").write_text(
+                    "".join(t + "\n" for t in txt))
+
             lignes.append({"patient": patient, "split": split, "coupe": i,
-                           "statut": "exporte", "n_polygones": len(polys),
+                           "statut": statut, "n_polygones": len(polys),
                            "dice_aller_retour": round(float(d), 4)})
         print(f"{patient} ({split}) : {n} coupes")
 
