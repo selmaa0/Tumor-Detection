@@ -1,4 +1,5 @@
 from pathlib import Path
+import csv
 import pytest
 
 OUT = Path(__file__).resolve().parents[2] / "data" / "yolo"
@@ -9,9 +10,18 @@ def test_chaque_image_a_son_label():
         assert (OUT / "labels" / img.parent.name / f"{img.stem}.txt").exists(), img.name
 
 def test_format_des_labels():
+    rapport = Path(__file__).resolve().parents[2] / "results" / "reports" / "export_yolo_coupes.csv"
+    with rapport.open(encoding="utf-8-sig", newline="") as fichier:
+        statuts = {
+            f"{ligne['patient']}_{int(ligne['coupe']):03d}": ligne["statut"]
+            for ligne in csv.DictReader(fichier)
+        }
     for lab in (OUT / "labels").rglob("*.txt"):
         lignes = lab.read_text().splitlines()
-        assert lignes, f"label vide : {lab.name}"
+        if not lignes:
+            assert statuts.get(lab.stem) in {"sans_tumeur", "masque_trop_petit"}, lab.name
+            continue
+        assert statuts.get(lab.stem) == "exporte", lab.name
         for l in lignes:
             v = l.split()
             assert v[0] == "0"
